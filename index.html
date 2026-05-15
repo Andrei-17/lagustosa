@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пиццерия</title>
+    <link rel="stylesheet" href="./css/main.css">
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <!-- <script src="main.js" defer></script> -->
+    <!-- внимательно, оставить или нет -->
+     <script src="./js/calcCartPrice.js" defer></script>
+     <script src="./js/toggleCartStatus.js" defer></script>
+     <script src="./js/closeCart.js" defer></script>
+     <script src="./js/cart-02.js" defer></script>
+     <script src="./js/opencart.js" defer></script>
+     <script src="./js/Счетчик 2.0.js" defer></script>
+     <script src="./js/message.js" defer></script>
+     
+
+</head>
+<body id="body1">
+
+    <header class="header">
+        <div class="header__wrapper">
+            <div class="header__content">
+                <div class="header__left">
+                    <ul class="header__list">
+                        <li class="header__list-item"><a href="./index.html" class="header__list-link"><img src="img/icons/instagram.png" alt="" class="header__list-image"></a></li>
+                        <li class="header__list-item"><a href="./index.html" class="header__list-link"><img src="img/icons/tg orig.png" alt="" class="header__list-image"></a></li>
+                        <li class="header__list-item"><a href="./index.html" class="header__list-link"><img src="img/icons/vk.png" alt="" class="header__list-image"></a></li>
+                        <li class="header__list-item"><a href="./index.html" class="header__list-link"><img src="img/icons/whatsapp.png" alt="" class="header__list-image"></a></li>
+                    </ul>
+                </div>
+                <div class="header__center">
+                    <a href="./index.html" class="header__center-link"><h1 class="header__center-title">LA GUSTOSA</h1></a>
+                </div>
+                <div class="header__right">
+                    <a href="./index.html" class="header__right-link"><h3 class="header__link-number">+7 800 000 00 00</h3></a>
+                    <p class="header__right-address">г. Пятигорск, ул. Аллея Строителей 5 </p>
+                </div>
+            </div>
+            <div class="header__nav">
+                    <ul class="header__nav-list">
+                        <li class="header__nav-item"><a href="./index.html" class="header__nav-link">Главная</a></li>
+                        <li class="header__nav-item"><a href="./html/about.html" class="header__nav-link">О нас</a></li>
+                        <li class="header__nav-item"><a href="./html/contacts.html" class="header__nav-link">Контакты</a></li>
+                    </ul>
+            </div>
+        </div>
+    </header>
+    <nav class="nav">
+        <div class="nav__wrapper">
+            <div class="nav__content">
+                <ul class="nav__list">
+                    <li class="nav__list-item"><a href="#pizza" class="nav__list-link">Пицца</a></li>
+                    <li class="nav__list-item"><a href="#roman" class="nav__list-link">Римская пицца</a></li>
+                    <li class="nav__list-item"><a href="#drinks" class="nav__list-link">Напитки</a></li>
+                    <li class="nav__list-item"><a href="#coffee" class="nav__list-link">Кофе</a></li>
+                    <li class="nav__list-item"><a href="#desserts" class="nav__list-link">Десерты</a></li>
+                </ul>
+                <div class="nav__content-button"><button class="nav__button-cart" id="openCartBtn">Корзина</button></div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main">
+        <section class="hero">
+            <div class="hero__wrapper">
+                <div class="hero__content">
+                    <div class="hero__text">
+                    <h2 class="hero__text-title">Быстрая <img src="img/images/Lightning 2.png" alt="" class="title__img"> доставка пиццы</h2>
+                    <p class="hero__text-desc">Мы доставим сочную пиццу для вас за 45 минут, если курьер опоздает - <span class="pizza-free">пицца будет бесплатной!</span></p>
+
+                    <a href="#menu" class="hero__button-link">Меню</a>
+                    <a href="#menu" class="hero__link-arrow"><img src="img/images/Vector 1.png" alt="" class="hero__arrow-image"></a>
+                    
+                    </div>
+
+                    <img src="img/images/hero-img.png" alt="Фото пиццы" class="hero__image">
+                    
+                </div>
+                
+            </div>
+        </section>
+        
+         <!-- Новая корзина -->
+          <div class="overlay"></div>
+          <div class="order__message" id="orderMessage">
+            <p class="order__message-item" id="orderMessageItem">Ваш заказ оформлен!</p>
+        
+            </div>
+          <aside class="cart">
+            <div class="cart__wrapper">
+                <!-- <img src="img/icons/Close.svg" alt="" class="closeCart" id="closeCartBtnAll"> -->
+                <div class="cart__content">
+                    <div class="cart__title">
+                        <h3 class="cart__content-title" id="cartTitle">Ваш заказ</h3>
+                        <img src="img/icons/Close.svg" alt="" class="closeCart" id="closeCartBtnAll">
+
+                    </div>
+
+                    <div class="cart__empty" id="cartEmpty" data-cart-empty><h4 class="cart__empty-item" id="cartEmptyItem">Корзина пуста</h4></div>
+
+                    <!-- <div class="cart__info"><h4 class="cart__content-info" id="cartInfo">Ваша корзина пуста</h4></div> -->
+                    <!-- <div class="cart__card">
+                        <div class="cart__item" data-id="101">
+                            <div class="cart__item-top">
+                                <div class="cart__item-image">
+                                    <img src="/pizza/Пепперони.avif" alt="" class="cart__item-img">
+                                </div>
+                                
+                                <div class="cart__item-desc">
+                                    
+                                    <div class="cart__item-title">Пепперони</div>
+                                    <div class="cart__item-button">
+                                        <button class="cart__item-close">
+                                            <img src="img/icons/Close.svg" alt="" class="cart__close-img" id="closeCartBtn">
+                                        </button>
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                            
+                            <div class="cart__item-bottom">
+                                <div class="cart__item-price">769 ₽</div>
+                                
+                                <div class="counter__wrapper">
+                                    <div class="items__control" data-action="minus">-</div>
+
+                                    <div class="items__current" data-counter="">1</div>
+
+                                    <div class="items__control" data-action="plus">+</div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div> -->
+
+                    <!-- Доставка + итоговая цена -->
+                     
+                    </div>
+                    <div class="cart__cost none">
+                        <div class="cart__cost-delivery">
+                            <p>
+                                <span>Доставка:</span> <span class="cart__cost-free">бесплатно</span>
+                                <br>
+                                <span class="cart__cost-small">Бесплатно при заказе от 1000 ₽</span>
+                            </p>
+                        </div>
+                        <div class="cart__cost-sum">
+                            <p><span>Итого:</span> <span class="cart__cost-total">0 </span><span class="rouble">₽</span></p>
+                        </div>
+
+                     </div>
+
+                    <!-- Форма -->
+                    <div class="order none" id="order__form">
+                        <!-- <div class="order__message" id="orderMessage">
+                            <p class="order__message-item" id="orderMessageItem">Ваш заказ оформлен!</p>
+                        </div> -->
+                        <div class="order__title">
+                            <h4 class="order__title-item" id="orderTitle">Оформить заказ</h4>
+                        </div>
+                        <div class="order__input">
+                            <input class="order__input-item" type="tel" placeholder="Ваш номер телефона" id="orderInput" minlength="10" maxlength="11">
+                        </div>
+                        <div class="order__button">
+                            <button class="order__button-item" id="orderButton">Заказать</button>
+                        </div>
+                    </div>
+                
+            </div>
+          </aside>
+          
+
+        <section class="menu" id="menu">
+            
+            
+            <!-- Пицца классическая -->
+            <section class="menu__pizza" id="pizza">
+                <h2 class="menu__pizza-title">Пиццы</h2>
+            <div class="pizza__wrapper">
+                <div class="pizza card" data-id="01">
+                    <header class="pizza__header">
+                        <img src="img/pizza/Пепперони.avif" alt="" class="pizza__header-img product-img">
+                        <h4 class="pizza__header-title item-title">Пепперони</h4>
+                    </header>
+                    <p class="pizza__desc">Пикантная пепперони, увеличенная порция моцареллы, томаты, фирменный томатный соус. <span class="item-weight">640 гр.</span></p>
+
+                    <footer class="pizza__footer">
+                        <h5 class="pizza__price item-price">769 ₽</h5>
+                        <button class="pizza__button" data-cart>Выбрать</button>
+                    </footer>
+                    <!-- надо сделать кнопки а не ссылки -->
+                    <!-- <button class="pizza__button buttton">Выбрать</button> -->
+
+                </div>
+
+                <div class="pizza card" data-id="02">
+                    <header class="pizza__header">
+                        <img src="img/pizza/Двойной цыпленок.avif" alt="" class="pizza__header-img product-img">
+                        <h4 class="pizza__header-title item-title">Двойной Цыпленок</h4>
+                    </header>
+                    <p class="pizza__desc">Двойная порция цыпленка, моцарелла, фирменный соус альфредо. <span class="item-weight">520 гр.</span> </p>
+
+                    <footer class="pizza__footer">
+                        <h5 class="pizza__price item-price">769 ₽</h5>
+                        <button class="pizza__button" data-cart>Выбрать</button>
+                    </footer>
+
+                </div>
+
+                <div class="pizza card" data-id="03">
+                    <header class="pizza__header">
+                        <img src="img/pizza/Ветчина и грибы.avif" alt="" class="pizza__header-img product-img">
+                        <h4 class="pizza__header-title item-title">Ветчина и грибы</h4>
+                    </header>
+                    <p class="pizza__desc">Ветчина, шампиньоны, увеличенная порция моцареллы, фирменный томатный соус. <span class="item-weight">580 гр.</span></p>
+
+                    <footer class="pizza__footer">
+                        <h5 class="pizza__price item-price">789 ₽</h5>
+                        <button class="pizza__button" data-cart>Выбрать</button>
+                    </footer>
+
+                </div>
+
+                <div class="pizza card" data-id="04">
+                    <header class="pizza__header">
+                        <img src="img/pizza/Ветчина и сыр.avif" alt="" class="pizza__header-img product-img">
+                        <h4 class="pizza__header-title item-title">Ветчина и сыр</h4>
+                    </header>
+                    <p class="pizza__desc">Ветчина, моцарелла, фирменный соус альфредо. <span class="item-weight">480 гр.</span></p>
+
+                    <footer class="pizza__footer">
+                        <h5 class="pizza__price item-price">759 ₽</h5>
+                        <button class="pizza__button" data-cart>Выбрать</button>
+                    </footer>
+
+                </div>
+
+                <div class="pizza card" data-id="05">
+                    <header class="pizza__header">
+                        <img src="img/pizza/Аррива.avif" alt="" class="pizza__header-img product-img">
+                        <h4 class="pizza__header-title item-title">Аррива</h4>
+                    </header>
+                    <p class="pizza__desc">Цыпленок, острые колбаски чоризо, соус бургер, сладкий перец, красный лук, томаты, моцарелла, соус ранч, чеснок. <span class="item-weight">570 гр.</span> </p>
+
+                    <footer class="pizza__footer">
+                        <h5 class="pizza__price item-price">889 ₽</h5>
+                        <button class="pizza__button" data-cart>Выбрать</button>
+                    </footer>
+
+                </div>
+
+                <div class="pizza card" data-id="06">
+                    <header class="pizza__header">
+                        <img src="img/pizza/Гавайская.avif" alt="" class="pizza__header-img product-img">
+                        <h4 class="pizza__header-title item-title">Гавайская</h4>
+                    </header>
+                    <p class="pizza__desc">Двойная порция цыпленка, ананасы, моцарелла, фирменный соус альфредо. <span class="item-weight">590 гр.</span></p>
+
+                    <footer class="pizza__footer">
+                        <h5 class="pizza__price item-price">789 ₽</h5>
+                        <button class="pizza__button" data-cart>Выбрать</button>
+                    </footer>
+
+                </div>
+
+                <div class="pizza card" data-id="07">
+                    <header class="pizza__header">
+                        <img src="img/pizza/Двойная пепперони.avif" alt="" class="pizza__header-img product-img">
+                        <h4 class="pizza__header-title item-title">Двойная пепперони</h4>
+                    </header>
+                    <p class="pizza__desc">Двойная порция пикантной пепперони, увличенная порция моцареллы, фирменный томатный соус. <span class="item-weight">620 гр.</span></p>
+
+                    <footer class="pizza__footer">
+                        <h5 class="pizza__price item-price">889 ₽</h5>
+                        <button class="pizza__button" data-cart>Выбрать</button>
+                    </footer>
+
+                </div>
+
+                <div class="pizza card" data-id="08">
+                    <header class="pizza__header">
+                        <img src="img/pizza/Карбонара.avif" alt="" class="pizza__header-img product-img">
+                        <h4 class="pizza__header-title item-title">Карбонара</h4>
+                    </header>
+                    <p class="pizza__desc">Бекон, сыры чеддер и пармезан, моцарелла, томаты, красный лук, чеснок, фирменный соус альфредо, итальянские травы. <span class="item-weight">590 гр.</span> </p>
+
+                    <footer class="pizza__footer">
+                        <h5 class="pizza__price item-price">979 ₽</h5>
+                        <button class="pizza__button" data-cart>Выбрать</button>
+                    </footer>
+
+                </div>
+
+                <div class="pizza card" data-id="09">
+                    <header class="pizza__header">
+                        <img src="img/pizza/Креветка и песто.avif" alt="" class="pizza__header-img product-img">
+                        <h4 class="pizza__header-title item-title">Креветка и песто</h4>
+                    </header>
+                    <p class="pizza__desc">Креветки, томаты, шампиньоны, соус песто, моцарелла, итальянские травы, фирменный томатный соус. <span class="item-weight">610 гр.</span></p>
+
+                    <footer class="pizza__footer">
+                        <h5 class="pizza__price item-price">1079 ₽</h5>
+                        <button class="pizza__button" data-cart>Выбрать</button>
+                    </footer>
+
+                </div>
+
+                <div class="pizza card" data-id="10">
+                    <header class="pizza__header">
+                        <img src="img/pizza/Пицца с хреном.avif" alt="" class="pizza__header-img product-img">
+                        <h4 class="pizza__header-title item-title">Пицца с хреном</h4>
+                    </header>
+                    <!-- Обязательно перепроверить написание -->
+                    <p class="pizza__desc">Пикантный сливочный хрен, свиная шейка, красный лук, маринованные огурчики. <span class="item-weight">560 гр.</span></p>
+
+                    <footer class="pizza__footer">
+                        <h5 class="pizza__price item-price">1009 ₽</h5>
+                        <button class="pizza__button" data-cart>Выбрать</button>
+                    </footer>
+
+                </div>
+
+                <div class="pizza card" data-id="11">
+                    <header class="pizza__header">
+                        <img src="img/pizza/Сырная.avif" alt="" class="pizza__header-img product-img">
+                        <h4 class="pizza__header-title item-title">Сырная</h4>
+                    </header>
+                    <p class="pizza__desc">Моцарелла, сыры чеддер и пармезан, фирменный соус альфредо. <span class="item-weight">470 гр.</span></p>
+
+                    <footer class="pizza__footer">
+                        <h5 class="pizza__price item-price">669 ₽</h5>
+                        <button class="pizza__button" data-cart>Выбрать</button>
+                    </footer>
+
+                </div>
+
+                <div class="pizza card" data-id="12">
+                    <header class="pizza__header">
+                        <img src="img/pizza/Терияки.avif" alt="" class="pizza__header-img product-img">
+                        <h4 class="pizza__header-title item-title">Терияки</h4>
+                    </header>
+                    <p class="pizza__desc">Цыпленок, красный лук, сладкий перец, соус терияки, сыр моцарелла, фирменный соус альфредо. <span class="item-weight">530 гр.</span></p>
+
+                    <footer class="pizza__footer">
+                        <h5 class="pizza__price item-price">799 ₽</h5>
+                        <button class="pizza__button" data-cart>Выбрать</button>
+                    </footer>
+
+                </div>
+
+                <div class="pizza card" data-id="13">
+                    <header class="pizza__header">
+                        <img src="img/pizza/Цыпленок барбекю.avif" alt="" class="pizza__header-img product-img">
+                        <h4 class="pizza__header-title item-title">Цыпленок барбекю</h4>
+                    </header>
+                    <p class="pizza__desc">Двойная порция цыпленка, бекон, соус барбекю, красный лук, моцарелла, фирменный томатный соус. <span class="item-weight">640 гр.</span></p>
+
+                    <footer class="pizza__footer">
+                        <h5 class="pizza__price item-price">979 ₽</h5>
+                        <button class="pizza__button" data-cart>Выбрать</button>
+                    </footer>
+
+                </div>
+
+                <div class="pizza card" data-id="14">
+                    <header class="pizza__header">
+                        <img src="img/pizza/Чесночный цыпленок.avif" alt="" class="pizza__header-img product-img">
+                        <h4 class="pizza__header-title item-title">Чесночный цыпленок</h4>
+                    </header>
+                    <p class="pizza__desc">Цыпленок, чеснок, томаты, моцарелла, фирменный соус альфредо. <span class="item-weight">520 гр.</span></p>
+
+                    <footer class="pizza__footer">
+                        <h5 class="pizza__price item-price">639 ₽</h5>
+                        <button class="pizza__button" data-cart>Выбрать</button>
+                    </footer>
+
+                </div>
+
+                <div class="pizza card" data-id="15">
+                    <header class="pizza__header">
+                        <img src="img/pizza/Четыре сыра.avif" alt="" class="pizza__header-img product-img">
+                        <h4 class="pizza__header-title item-title">Четыре сыра</h4>
+                    </header>
+                    <p class="pizza__desc">Сыр блю чиз, сыры чеддер и пармезан, моцарелла, фирменный соус альфредо. <span class="item-weight">510 гр.</span></p>
+
+                    <footer class="pizza__footer">
+                        <h5 class="pizza__price item-price">849 ₽</h5>
+                        <button class="pizza__button" data-cart>Выбрать</button>
+                    </footer>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Пицца римская -->
+        <section class="menu__roman" id="roman">
+            <h2 class="menu__roman-title">Римские пиццы</h2>
+            <div class="roman__wrapper">
+                <div class="roman card" data-id="16">
+                    <header class="roman__header">
+                        <img src="img/roman/Римская Сырная.avif" alt="Римская Сырная" class="roman__header-img product-img">
+                        <h4 class="roman__header-title item-title">Римская Сырная</h4>
+                    </header>
+                    <p class="roman__desc">Хрустящее воздушное тесто с моцареллой, смесью сыров чеддер и пармезан на фирменном альфредо соусе. <span class="item-weight">310 гр.</span></p>
+
+                    <footer class="roman__footer">
+                        <h5 class="roman__price item-price">509 ₽</h5>
+                        <button class="roman__button" data-cart>Выбрать</button>
+                    </footer>
+                </div>
+
+                <div class="roman card" data-id="17">
+                    <header class="roman__header">
+                        <img src="img/roman/Римская Кон карне.avif" alt="Римская Кон карне" class="roman__header-img product-img">
+                        <h4 class="roman__header-title item-title">Римская Кон карне</h4>
+                    </header>
+                    <p class="roman__desc">По-итальянски – c мясом. И его здесь много: цыпленок, ветчина, колбаски чоризо и пепперони на томатном соусе и с моцареллой. <span class="item-weight">370 гр.</span></p>
+
+                    <footer class="roman__footer">
+                        <h5 class="roman__price item-price">709 ₽</h5>
+                        <button class="roman__button" data-cart>Выбрать</button>
+                    </footer>
+                </div>
+
+                <div class="roman card" data-id="18">
+                    <header class="roman__header">
+                        <img src="img/roman/Римская Четыре Сыра.avif" alt="Римская Четыре Сыра" class="roman__header-img product-img">
+                        <h4 class="roman__header-title item-title">Римская Четыре Сыра</h4>
+                    </header>
+                    <p class="roman__desc">Хрустящее воздушное тесто с сыром блю чиз, моцареллой, сырами чеддер и пармезан на фирменном альфредо соусе. <span class="item-weight">330 гр.</span></p>
+
+                    <footer class="roman__footer">
+                        <h5 class="roman__price item-price">709 ₽</h5>
+                        <button class="roman__button" data-cart>Выбрать</button>
+                    </footer>
+                </div>
+
+                <div class="roman card" data-id="19">
+                    <header class="roman__header">
+                        <img src="img/roman/Римская Аррива.avif" alt="Римская Аррива" class="roman__header-img product-img">
+                        <h4 class="roman__header-title item-title">Римская Аррива</h4>
+                    </header>
+                    <p class="roman__desc">Хрустящее воздушное тесто с цыпленком, чоризо, сладким перцем, красным луком, томатами и соусом бургер. <span class="item-weight">420 гр.</span></p>
+
+                    <footer class="roman__footer">
+                        <h5 class="roman__price item-price">709 ₽</h5>
+                        <button class="roman__button" data-cart>Выбрать</button>
+                    </footer>
+                </div>
+
+                <div class="roman card" data-id="20">
+                    <header class="roman__header">
+                        <img src="img/roman/Римская Пепперони.avif" alt="Римская Пепперони" class="roman__header-img product-img">
+                        <h4 class="roman__header-title item-title">Римская Пепперони</h4>
+                    </header>
+                    <p class="roman__desc">Хрустящее воздушное тесто с пепперони, увеличенной порцией моцареллы и томатным фирменным соусом. <span class="item-weight">370 гр.</span></p>
+
+                    <footer class="roman__footer">
+                        <h5 class="roman__price item-price">549 ₽</h5>
+                        <button class="roman__button" data-cart>Выбрать</button>
+                    </footer>
+                </div>
+
+                <div class="roman card" data-id="21">
+                    <header class="roman__header">
+                        <img src="img/roman/Римская Песто.avif" alt="Римская Песто" class="roman__header-img product-img">
+                        <h4 class="roman__header-title item-title">Римская Песто</h4>
+                    </header>
+                    <p class="roman__desc">Хрустящее воздушное тесто с цыпленком, кубиками брынзы, томатами, моцареллой и соусом песто. <span class="item-weight">440 гр.</span></p>
+
+                    <footer class="roman__footer">
+                        <h5 class="roman__price item-price">729 ₽</h5>
+                        <button class="roman__button" data-cart>Выбрать</button>
+                    </footer>
+                </div>
+
+                <div class="roman card" data-id="22">
+                    <header class="roman__header">
+                        <img src="img/roman/Римская Карбонара.avif" alt="Римская Карбонара" class="roman__header-img product-img">
+                        <h4 class="roman__header-title item-title">Римская Карбонара</h4>
+                    </header>
+                    <p class="roman__desc">Хрустящее воздушное тесто с беконом, томатами, красным луком, сырами чеддер, пармезан, соусом альфредо и итальянскими травами. <span class="item-weight">400 гр.</span></p>
+
+                    <footer class="roman__footer">
+                        <h5 class="roman__price item-price">729 ₽</h5>
+                        <button class="roman__button" data-cart>Выбрать</button>
+                    </footer>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Напитки -->
+         <section class="menu__drinks" id="drinks">
+            <h2 class="menu__drinks-title">Напитки</h2>
+            <div class="drinks__wrapper">
+                <div class="drinks first-line card" data-id="23">
+                    <header class="drinks__header">
+                        <img src="img/drinks/Горячий сорбет манго-чили.avif" alt="Горячий сорбет манго-чили" class="drinks__header-img product-img">
+                        <h4 class="drinks__header-title item-title">Горячий сорбет манго-чили</h4>
+                    </header>
+                    <p class="drinks__desc">Замороженный напиток на палочке со спелым манго, пряным перчиком и ягодами клюквы. Продукт доставляется без кипятка. <span class="item-weight">0.3 л</span></p>
+
+                    <footer class="drinks__footer">
+                        <h5 class="drinks__price item-price">199 ₽</h5>
+                        <button class="drinks__button" data-cart>Выбрать</button>
+                    </footer>
+
+                </div>
+
+                <div class="drinks first-line card" data-id="24">
+                    <header class="drinks__header">
+                        <img src="img/drinks/Горячий сорбет апельсин и облепиха.avif" alt="Горячий сорбет апельсин и облепиха" class="drinks__header-img product-img">
+                        <h4 class="drinks__header-title item-title">Горячий сорбет апельсин и облепиха</h4>
+                    </header>
+                    <p class="drinks__desc">Замороженный напиток на палочке с апельсином и облепихой: просто опустите в горячую воду и наблюдайте магию. Продукт доставляется без кипятка. <span class="item-weight">0.3 л</span></p>
+
+                    <footer class="drinks__footer">
+                        <h5 class="drinks__price item-price">199 ₽</h5>
+                        <button class="drinks__button" data-cart>Выбрать</button>
+                    </footer>
+
+                </div>
+
+                <div class="drinks first-line card" data-id="25">
+                    <header class="drinks__header">
+                        <img src="img/drinks/Добрый Кола.avif" alt="Добрый Кола" class="drinks__header-img product-img">
+                        <h4 class="drinks__header-title item-title">Добрый Кола</h4>
+                    </header>
+                    <p class="drinks__desc"></p>
+                    <!-- gpt -->
+                    <footer class="drinks__footer">
+                        <h5 class="drinks__price item-price">145 ₽</h5>
+                        <button class="drinks__button" data-cart>Выбрать</button>
+                    </footer>
+
+                </div>
+
+                <div class="drinks first-line card" data-id="26">
+                    <header class="drinks__header">
+                        <img src="img/drinks/Добрый Кола без сахара.avif" alt="Добрый Кола без сахара" class="drinks__header-img product-img">
+                        <h4 class="drinks__header-title item-title">Добрый Кола без сахара</h4>
+                    </header>
+                    <p class="drinks__desc"></p>
+
+                    <footer class="drinks__footer">
+                        <h5 class="drinks__price item-price">145 ₽</h5>
+                        <button class="drinks__button" data-cart>Выбрать</button>
+                    </footer>
+
+                </div>
+
+                <div class="drinks second-line card" data-id="27">
+                    <header class="drinks__header">
+                        <img src="img/drinks/Добрый Апельсин.avif" alt="Добрый Апельсин" class="drinks__header-img product-img">
+                        <h4 class="drinks__header-title item-title">Добрый Апельсин</h4>
+                    </header>
+                    <!-- <p class="drinks__desc"></p> -->
+
+                    <footer class="drinks__footer">
+                        <h5 class="drinks__price item-price">145 ₽</h5>
+                        <button class="drinks__button" data-cart>Выбрать</button>
+                    </footer>
+
+                </div>
+
+                <div class="drinks second-line card" data-id="28">
+                    <header class="drinks__header">
+                        <img src="img/drinks/Добрый Лимон-Лайм.avif" alt="Добрый Лимон-Лайм" class="drinks__header-img product-img">
+                        <h4 class="drinks__header-title item-title">Добрый Лимон-Лайм</h4>
+                    </header>
+                    <!-- <p class="drinks__desc"></p> -->
+
+                    <footer class="drinks__footer">
+                        <h5 class="drinks__price item-price">145 ₽</h5>
+                        <button class="drinks__button" data-cart>Выбрать</button>
+                    </footer>
+
+                </div>
+
+                <div class="drinks second-line card" data-id="29">
+                    <header class="drinks__header">
+                        <img src="img/drinks/Rich Tea Чёрный с лимоном.avif" alt="Rich Tea Черный с лимоном" class="drinks__header-img product-img">
+                        <h4 class="drinks__header-title item-title">Rich Tea Черный с лимоном</h4>
+                    </header>
+                    <!-- <p class="drinks__desc"></p> -->
+
+                    <footer class="drinks__footer">
+                        <h5 class="drinks__price item-price">149 ₽</h5>
+                        <button class="drinks__button" data-cart>Выбрать</button>
+                    </footer>
+
+                </div>
+
+                <div class="drinks second-line card" data-id="30">
+                    <header class="drinks__header">
+                        <img src="img/drinks/Rich Tea Зелёный с манго.avif" alt="Rich Tea Зеленый с манго" class="drinks__header-img product-img">
+                        <h4 class="drinks__header-title item-title">Rich Tea Зеленый с манго</h4>
+                    </header>
+                    <!-- <p class="drinks__desc"></p> -->
+
+                    <footer class="drinks__footer">
+                        <h5 class="drinks__price item-price">149 ₽</h5>
+                        <button class="drinks__button" data-cart>Выбрать</button>
+                    </footer>
+
+                </div>
+
+                <div class="drinks third-line card" data-id="31">
+                    <header class="drinks__header">
+                        <img src="img/drinks/Напиток сокосодержащий Pulpy Апельсин.avif" alt="Напиток сокосодержащий Pulpy Апельсин" class="drinks__header-img product-img">
+                        <h4 class="drinks__header-title item-title">Напиток сокосодержащий Pulpy Апельсин</h4>
+                    </header>
+                    <!-- <p class="drinks__desc"></p> -->
+
+                    <footer class="drinks__footer">
+                        <h5 class="drinks__price item-price">169 ₽</h5>
+                        <button class="drinks__button" data-cart>Выбрать</button>
+                    </footer>
+
+                </div>
+
+                <div class="drinks third-line card" data-id="32">
+                    <header class="drinks__header">
+                        <img src="img/drinks/Нектар Добрый апельсин.avif" alt="Нектар Добрый Апельсин" class="drinks__header-img product-img">
+                        <h4 class="drinks__header-title item-title">Нектар Добрый Апельсин</h4>
+                    </header>
+                    <!-- <p class="drinks__desc"></p> -->
+
+                    <footer class="drinks__footer">
+                        <h5 class="drinks__price item-price">249 ₽</h5>
+                        <button class="drinks__button" data-cart>Выбрать</button>
+                    </footer>
+
+                </div>
+
+                <div class="drinks third-line card" data-id="33">
+                    <header class="drinks__header">
+                        <img src="img/drinks/Нектар Добрый мультифрукт.avif" alt="Нектар Добрый мультифрукт" class="drinks__header-img product-img">
+                        <h4 class="drinks__header-title item-title">Нектар Добрый мультифрукт</h4>
+                    </header>
+                    <!-- <p class="drinks__desc"></p> -->
+
+                    <footer class="drinks__footer">
+                        <h5 class="drinks__price item-price">249 ₽</h5>
+                        <button class="drinks__button" data-cart>Выбрать</button>
+                    </footer>
+
+                </div>
+
+                <div class="drinks third-line card" data-id="34">
+                    <header class="drinks__header">
+                        <img src="img/drinks/Вода BonaAqua негазированная.avif" alt="Вода BonaAqua негазированная" class="drinks__header-img product-img">
+                        <h4 class="drinks__header-title item-title">Вода BonaAqua негазированная</h4>
+                    </header>
+                    <!-- <p class="drinks__desc"></p> -->
+
+                    <footer class="drinks__footer">
+                        <h5 class="drinks__price item-price">105 ₽</h5>
+                        <button class="drinks__button" data-cart>Выбрать</button>
+                    </footer>
+
+                </div>
+
+                <div class="drinks fourth-line card" data-id="35">
+                    <header class="drinks__header">
+                        <img src="img/drinks/Морс Клюква.avif" alt="Морс Клюква" class="drinks__header-img product-img">
+                        <h4 class="drinks__header-title item-title">Морс Клюква</h4>
+                    </header>
+                    <p class="drinks__desc">Фирменный ягодный морс из натуральной клюквы с терпким послевкусием. <span class="item-weight">0.45 л</span></p>
+
+                    <footer class="drinks__footer">
+                        <h5 class="drinks__price item-price">169 ₽</h5>
+                        <button class="drinks__button" data-cart>Выбрать</button>
+                    </footer>
+
+                </div>
+
+                <div class="drinks fourth-line card" data-id="36">
+                    <header class="drinks__header">
+                        <img src="img/drinks/Морс Чёрная смородина.avif" alt="Морс Черная смородина" class="drinks__header-img product-img">
+                        <h4 class="drinks__header-title item-title">Морс Черная смородина</h4>
+                    </header>
+                    <p class="drinks__desc">Фирменный ягодный морс из натуральной душистой черной смородины. <span class="item-weigth">0.45 л</span></p>
+
+                    <footer class="drinks__footer">
+                        <h5 class="drinks__price item-price">169 ₽</h5>
+                        <button class="drinks__button" data-cart>Выбрать</button>
+                    </footer>
+
+                </div>
+
+                <div class="drinks fourth-line card" data-id="37">
+                    <header class="drinks__header">
+                        <img src="img/drinks/Морс Вишня.avif" alt="Морс Вишня" class="drinks__header-img product-img">
+                        <h4 class="drinks__header-title item-title">Морс Вишня</h4>
+                    </header>
+                    <p class="drinks__desc">Фирменный ягодный морс из натуральной спелой вишни. В меру сладкий и с приятной кислинкой. <span class="item-weight">0.45 л</span></p>
+
+                    <footer class="drinks__footer">
+                        <h5 class="drinks__price item-price">169 ₽</h5>
+                        <button class="drinks__button" data-cart>Выбрать</button>
+                    </footer>
+
+                </div>
+
+
+            </div>
+         </section>
+         <!-- Кофе -->
+         <section class="menu__coffee" id="coffee">
+            <h2 class="menu__coffee-title">Кофе</h2>
+            <div class="coffee__wrapper">
+                <div class="coffee card" data-id="38">
+                    <header class="coffee__header">
+                        <img src="img/coffee/Латте Темный лес.avif" alt="Латте Темный лес" class="coffee__header-img product-img">
+                        <h4 class="coffee__header-title item-title">Латте Темный лес</h4>
+                    </header>
+                    <p class="coffee__desc">Вишня, шоколад и мягкий кофе - вкус, как у знаменитого пирожного, <span class="item-weight">0.3 л</span></p>
+
+                    <footer class="coffee__footer">
+                        <h5 class="coffee__price item-price">205 ₽</h5>
+                        <button class="coffee__button" data-cart>Выбрать</button>
+                    </footer>
+                </div>
+
+                <div class="coffee card" data-id="39">
+                    <header class="coffee__header">
+                        <img src="img/coffee/Кофе Карамельный капучино.avif" alt="Кофе Карамельный капучино" class="coffee__header-img product-img">
+                        <h4 class="coffee__header-title item-title">Кофе Карамельный капучино</h4>
+                    </header>
+                    <p class="coffee__desc">Классический капучино с молочной пенкой и карамельным сиропом, <span class="item-weight">0.3 л</span></p>
+
+                    <footer class="coffee__footer">
+                        <h5 class="coffee__price item-price">205 ₽</h5>
+                        <button class="coffee__button" data-cart>Выбрать</button>
+                    </footer>
+                </div>
+
+                <div class="coffee card" data-id="40">
+                    <header class="coffee__header">
+                        <img src="img/coffee/Кофе Кокосовый латте.avif" alt="Кофе Кокосовый латте" class="coffee__header-img product-img">
+                        <h4 class="coffee__header-title item-title">Кофе Кокосовый латте</h4>
+                    </header>
+                    <p class="coffee__desc">Горячий латте с кокосовым сиропом, <span class="item-weight">0.3 л</span></p>
+
+                    <footer class="coffee__footer">
+                        <h5 class="coffee__price item-price">205 ₽</h5>
+                        <button class="coffee__button" data-cart>Выбрать</button>
+                    </footer>
+                </div>
+
+                <div class="coffee card" data-id="41">
+                    <header class="coffee__header">
+                        <img src="img/coffee/Кофе Ореховый латте.avif" alt="Кофе Ореховый латте" class="coffee__header-img product-img">
+                        <h4 class="coffee__header-title item-title">Кофе Ореховый латте</h4>
+                    </header>
+                    <p class="coffee__desc">Горячий латте с сиропом со вкусом фундука, <span class="item-weight">0.3 л</span></p>
+
+                    <footer class="coffee__footer">
+                        <h5 class="coffee__price item-price">205 ₽</h5>
+                        <button class="coffee__button" data-cart>Выбрать</button>
+                    </footer>
+                </div>
+
+                <div class="coffee card" data-id="42">
+                    <header class="coffee__header">
+                        <img src="img/coffee/Айс капучино.avif" alt="Айс капучино" class="coffee__header-img product-img">
+                        <h4 class="coffee__header-title item-title">Айс капучино</h4>
+                    </header>
+                    <p class="coffee__desc">Освежающий холодный кофе с порцией эспрессо и пломбиром, <span class="item-weight">0.3 л</span></p>
+
+                    <footer class="coffee__footer">
+                        <h5 class="coffee__price item-price">245 ₽</h5>
+                        <button class="coffee__button" data-cart>Выбрать</button>
+                    </footer>
+                </div>
+
+                <div class="coffee card" data-id="43">
+                    <header class="coffee__header">
+                        <img src="img/coffee/Кофе Капучино.avif" alt="Кофе Капучино" class="coffee__header-img product-img">
+                        <h4 class="coffee__header-title item-title">Кофе Капучино</h4>
+                    </header>
+                    <p class="coffee__desc">Эспрессо, горячее молоко и плотная молочная пенка, <span class="item-weight">0.3 л</span></p>
+
+                    <footer class="coffee__footer">
+                        <h5 class="coffee__price item-price">195 ₽</h5>
+                        <button class="coffee__button" data-cart>Выбрать</button>
+                    </footer>
+                </div>
+
+                <div class="coffee card" data-id="44">
+                    <header class="coffee__header">
+                        <img src="img/coffee/Кофе Латте.avif" alt="Кофе Латте" class="coffee__header-img product-img">
+                        <h4 class="coffee__header-title item-title">Кофе Латте</h4>
+                    </header>
+                    <p class="coffee__desc">Сбалансированное сочетание кофе, увеличенной порции молока и нежнейшей пенки, <span class="item-weight">0.3 л</span></p>
+
+                    <footer class="coffee__footer">
+                        <h5 class="coffee__price item-price">195 ₽</h5>
+                        <button class="coffee__button" data-cart>Выбрать</button>
+                    </footer>
+                </div>
+
+                <div class="coffee card" data-id="45">
+                    <header class="coffee__header">
+                        <img src="img/coffee/Кофе Американо.avif" alt="Кофе Американо" class="coffee__header-img product-img">
+                        <h4 class="coffee__header-title item-title">Кофе Американо</h4>
+                    </header>
+                    <p class="coffee__desc">Горячий кофе для ценителей чистого вкуса, <span class="item-weight">0.3 л</span></p>
+
+                    <footer class="coffee__footer">
+                        <h5 class="coffee__price item-price">155 ₽</h5>
+                        <button class="coffee__button" data-cart>Выбрать</button>
+                    </footer>
+                </div>
+
+
+            </div>
+         </section>
+
+         <!-- Десерты -->
+
+         <section class="menu__desserts" id="desserts">
+            <h2 class="menu__desserts-title">Десерты</h2>
+            <div class="desserts__wrapper">
+                
+                <div class="desserts card" data-id="46">
+                    <header class="desserts__header">
+                        <img src="img/desserts/Яблочный крамбл.avif" alt="Яблочный крамбл" class="desserts__header-img product-img">
+                        <h4 class="desserts__header-title item-title">Яблочный крамбл</h4>
+                    </header>
+                    <p class="desserts__desc">Горячий пирог из печи с рассыпчатой крошкой и кислинкой зеленого яблока. <span class="item-weight">80 гр.</span></p>
+
+                    <footer class="desserts__footer">
+                        <h5 class="desserts__price item-price">199 ₽</h5>
+                        <button class="desserts__button" data-cart>Выбрать</button>
+                    </footer>
+                </div>
+
+                <div class="desserts card" data-id="47">
+                    <header class="desserts__header">
+                        <img src="img/desserts/Тарт лимонный.avif" alt="Тарт лимонный" class="desserts__header-img product-img">
+                        <h4 class="desserts__header-title item-title">Тарт лимонный</h4>
+                    </header>
+                    <p class="desserts__desc">Песочная тарталетка с насыщенным цитрусовым вкусом и приятной кислинкой, <span class="item-weight">110 гр.</span></p>
+
+                    <footer class="desserts__footer">
+                        <h5 class="desserts__price item-price">199 ₽</h5>
+                        <button class="desserts__button" data-cart>Выбрать</button>
+                    </footer>
+                </div>
+
+                <div class="desserts card" data-id="48">
+                    <header class="desserts__header">
+                        <img src="img/desserts/Пирожное Муравьешки.avif" alt="Пирожное Муравьешки" class="desserts__header-img product-img">
+                        <h4 class="desserts__header-title item-title">Пирожное Муравьешки</h4>
+                    </header>
+                    <p class="desserts__desc">Сметанное печенье, вареная сгущенка и мед – просто и вкусно, как в детстве, <span class="item-weight">60 гр.</span></p>
+
+                    <footer class="desserts__footer">
+                        <h5 class="desserts__price item-price">169 ₽</h5>
+                        <button class="desserts__button" data-cart>Выбрать</button>
+                    </footer>
+                </div>
+
+                <div class="desserts card" data-id="49">
+                    <header class="desserts__header">
+                        <img src="img/desserts/Тирамису.avif" alt="Тирамису" class="desserts__header-img product-img">
+                        <h4 class="desserts__header-title item-title">Тирамису</h4>
+                    </header>
+                    <p class="desserts__desc">Многослойный десерт: легкий аромат какао, пропитанная кофе бисквитная прослойка и нежный крем, <span class="item-weight">90 гр.</span></p>
+
+                    <footer class="desserts__footer">
+                        <h5 class="desserts__price item-price">199 ₽</h5>
+                        <button class="desserts__button" data-cart>Выбрать</button>
+                    </footer>
+                </div>
+
+                <div class="desserts card" data-id="50">
+                    <header class="desserts__header">
+                        <img src="img/desserts/Чизкейк Нью-Йорк.avif" alt="Чизкейк Нью-Йорк" class="desserts__header-img product-img">
+                        <h4 class="desserts__header-title item-title">Чизкейк Нью-Йорк</h4>
+                    </header>
+                    <p class="desserts__desc">Нежнейшая сырная основа, тонкий корж песочного теста и никаких добавок, <span class="item-weight">100 гр.</span></p>
+
+                    <footer class="desserts__footer">
+                        <h5 class="desserts__price item-price">209 ₽</h5>
+                        <button class="desserts__button" data-cart>Выбрать</button>
+                    </footer>
+                </div>
+
+                <div class="desserts card" data-id="51">
+                    <header class="desserts__header">
+                        <img src="img/desserts/Чизкейк Банановый с шоколадным печеньем.avif" alt="Чизкейк Банановый" class="desserts__header-img product-img">
+                        <h4 class="desserts__header-title item-title">Чизкейк Банановый с шоколадным печеньем</h4>
+                    </header>
+                    <p class="desserts__desc">Солнечная версия классического рецепта: нежный чизкейк с бананом и шоколадным печеньем, <span class="item-weight">100 гр.</span></p>
+
+                    <footer class="desserts__footer">
+                        <h5 class="desserts__price item-price">209 ₽</h5>
+                        <button class="desserts__button" data-cart>Выбрать</button>
+                    </footer>
+                </div>
+
+                <div class="desserts card" data-id="52">
+                    <header class="desserts__header">
+                        <img src="img/desserts/Черничный маффин.avif" alt="Черничный маффин" class="desserts__header-img product-img">
+                        <h4 class="desserts__header-title item-title">Черничный маффин</h4>
+                    </header>
+                    <p class="desserts__desc">Воздушный кекс с ароматной начинкой из натуральной черники, <span class="item-weight">120 гр.</span></p>
+
+                    <footer class="desserts__footer">
+                        <h5 class="desserts__price item-price">139 ₽</h5>
+                        <button class="desserts__button" data-cart>Выбрать</button>
+                    </footer>
+                </div>
+
+                <div class="desserts card" data-id="53">
+                    <header class="desserts__header">
+                        <img src="img/desserts/Маффин Соленая карамель.avif" alt="Маффин Соленая карамель" class="desserts__header-img product-img">
+                        <h4 class="desserts__header-title item-title">Маффин Соленая карамель</h4>
+                    </header>
+                    <p class="desserts__desc">Кекс, раскрывающий необычное сочетание сладкого арахиса и соленой карамели, <span class="item-weight">120 гр.</span></p>
+
+                    <footer class="desserts__footer">
+                        <h5 class="desserts__price item-price">139 ₽</h5>
+                        <button class="desserts__button" data-cart>Выбрать</button>
+                    </footer>
+                </div>
+
+            </div>
+         </section>
+    
+
+         <section class="main__footer">
+            <div class="img__wrapper">
+                <img src="img/images/пицца переход.png" alt="" class="main__footer-img">
+            </div>
+         </section>
+        </section>
+
+        
+        
+    </main>
+
+<!-- Footer -->
+
+    <footer class="footer">
+        <section class="footer__wrapper">
+            <div class="footer__text">
+                <!-- <a href="/" class="footer__text-link"> -->
+                    <h2 class="footer__text-item footer__text-logo">LA GUSTOSA</h2>
+                <!-- </a> -->
+                <a href="#menu" class="footer__text-link"><h2 class="footer__text-item">Меню</h2></a>
+                <h2 class="footer__text-item">г. Пятигорск, ул. Аллея Строителей 5</h2>
+                <a href="./index.html" class="footer__text-link"><h2 class="footer__text-item">8 800 000 00 00</h2></a>
+            </div>
+            <hr class="footer__hr">
+            <div class="footer__bottom">
+                <p class="footer__copyright">&copy; 2026 LA GUSTOSA. Все права защищены.</p>
+            </div>
+        </section>
+    </footer>
+
+    
+</body>
+</html>
